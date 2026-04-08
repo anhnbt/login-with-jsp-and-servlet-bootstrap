@@ -1,4 +1,6 @@
+<%@ page import="org.example.adminecomerce.model.User" %>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -8,6 +10,13 @@
 <h1><%= "Hello World!" %>
 </h1>
 <br/>
-<% response.sendRedirect("login"); %>
+<c:choose>
+    <c:when test="${sessionScope.get('loginedUser') == null}">
+        <% response.sendRedirect("login"); %>
+    </c:when>
+    <c:otherwise>
+        <c:out value="Xin chào, ${sessionScope.get('loginedUser').username}!" />
+    </c:otherwise>
+</c:choose>
 </body>
 </html>

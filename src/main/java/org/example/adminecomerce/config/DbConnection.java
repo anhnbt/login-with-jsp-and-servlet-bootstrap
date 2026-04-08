@@ -1,11 +1,11 @@
-package org.example.adminecomerce.dbConnection;
+package org.example.adminecomerce.config;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DbConnection {
-    public static final String JDBC_URL = "jdbc:mysql://localhost:3306/ecomercedemo";
+    public static final String JDBC_URL = "jdbc:mysql://localhost:3306/EcomerceDemo";
     public static final String USER = "root";
     public static final String PASSWORD = "123456";
     private static Connection conn;

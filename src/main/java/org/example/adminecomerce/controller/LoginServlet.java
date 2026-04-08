@@ -23,10 +23,10 @@ public class LoginServlet extends HttpServlet {
         if ("logout".equals(action)) {
             HttpSession session = req.getSession();
             session.invalidate(); // Xóa sạch session
-            resp.sendRedirect("page/login.jsp");
+            resp.sendRedirect(req.getContextPath() + "/login");
             return;
         }
-
+        req.setAttribute("username", "");
         req.getRequestDispatcher("page/login.jsp").forward(req, resp);
     }
 
@@ -51,6 +51,7 @@ public class LoginServlet extends HttpServlet {
         } else {
             //that bai thi ve lai trang login
             req.setAttribute("error", "Tài khoản hoặc mật khẩu không chính xác!");
+            req.setAttribute("username", username); // Giữ lại username đã nhập
             req.getRequestDispatcher("page/login.jsp").forward(req,resp);
         }
     }

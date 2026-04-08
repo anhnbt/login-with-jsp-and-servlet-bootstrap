@@ -1,4 +1,13 @@
+<%@ page import="org.example.adminecomerce.model.User" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%
+Object account = session.getAttribute("loginedUser");
+if (account == null) {
+    response.sendRedirect(request.getContextPath() + "/login");
+    return;
+}
+%>
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>

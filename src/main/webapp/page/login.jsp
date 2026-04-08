@@ -86,13 +86,14 @@
                     </div>
                     <% } %>
 
-                    <form action="login" method="post" id="loginForm" class="needs-validation" novalidate>
+                    <form action="${pageContext.request.contextPath}/login" method="post" id="loginForm" class="needs-validation" novalidate>
                         <div class="mb-3">
                             <label class="form-label fw-semibold text-secondary small">TÀI KHOẢN</label>
                             <div class="input-group has-validation">
                                 <span class="input-group-text"><i class="bi bi-person"></i></span>
                                 <input type="text" name="username" class="form-control"
                                        id="username" placeholder="Nhập tên đăng nhập"
+                                       value="${username}"
                                        maxlength="20" required>
                                 <div class="invalid-feedback">
                                     Tên đăng nhập không được để trống.

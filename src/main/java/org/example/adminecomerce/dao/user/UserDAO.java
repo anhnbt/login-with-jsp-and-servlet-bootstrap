@@ -1,6 +1,6 @@
 package org.example.adminecomerce.dao.user;
 
-import org.example.adminecomerce.dbConnection.DbConnection;
+import org.example.adminecomerce.config.DbConnection;
 import org.example.adminecomerce.model.User;
 
 import java.sql.Connection;
